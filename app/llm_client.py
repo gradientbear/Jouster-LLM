@@ -42,14 +42,14 @@ def analyze_with_openai(text: str) -> Tuple[str, List[str], str, Optional[str]]:
   try:
     # if content contains code fences, strip them
     if content.startswith("```"):
-        # Remove code fences
-        content = "\n".join(line for line in content.splitlines() if not line.strip().startswith("```"))
+      # Remove code fences
+      content = "\n".join(line for line in content.splitlines() if not line.strip().startswith("```"))
     # find first { and last }
     start = content.find("{")
     end = content.rfind("}")
     if start == -1 or end == -1:
-        # As fallback, try to interpret lines
-        raise ValueError("No JSON object found in LLM response")
+      # As fallback, try to interpret lines
+      raise ValueError("No JSON object found in LLM response")
     json_str = content[start:end+1]
     data = json.loads(json_str)
     summary = data.get("summary", "").strip()
@@ -59,12 +59,12 @@ def analyze_with_openai(text: str) -> Tuple[str, List[str], str, Optional[str]]:
     confidence = data.get("confidence", None)
     # normalize topics to list of strings (max 3)
     if isinstance(topics, str):
-        # maybe comma-separated
-        topics = [t.strip() for t in topics.split(",") if t.strip()]
+      # maybe comma-separated
+      topics = [t.strip() for t in topics.split(",") if t.strip()]
     topics = list(map(str, topics))[:3]
     if sentiment not in ("positive", "neutral", "negative"):
-        # try simple heuristics
-        sentiment = "neutral"
+      # try simple heuristics
+      sentiment = "neutral"
     return summary, topics, sentiment, confidence
   except Exception as e:
     raise LLMError(f"Failed to parse LLM output: {e}")

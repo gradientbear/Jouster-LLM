@@ -15,19 +15,19 @@ def top_n_nouns(text: str, n: int = 3) -> List[str]:
   Lowercases and returns strings.
   """
   if not text or not text.strip():
-      return []
+    return []
 
   doc = nlp(text)
   nouns = []
   for token in doc:
-      # Consider NOUN and PROPN
-      if token.pos_ in ("NOUN", "PROPN"):
-          # use lemma to merge plural/singular
-          lemma = token.lemma_.lower().strip()
-          if lemma:
-              nouns.append(lemma)
+    # Consider NOUN and PROPN
+    if token.pos_ in ("NOUN", "PROPN"):
+      # use lemma to merge plural/singular
+      lemma = token.lemma_.lower().strip()
+      if lemma:
+        nouns.append(lemma)
   if not nouns:
-      return []
+    return []
   counts = Counter(nouns)
   top = [word for word, _ in counts.most_common(n)]
   return top
