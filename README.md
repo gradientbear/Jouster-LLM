@@ -19,3 +19,23 @@ I used FastAPI for a concise, typed HTTP API and SQLAlchemy (sync) with SQLite f
 ```bash
 export OPENAI_API_KEY="sk-..."
 export DATABASE_URL="sqlite:///./data.db"
+```
+2. OR in .env
+OPENAI_API_KEY=.....
+
+3. Run App
+```bash
+uvicorn app.main:app --reload
+```
+
+4. Make a POST request to /analyze with JSON body:
+```bash
+curl -X POST http://localhost:8000/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"text": "OpenAI released a new model today. Developers are excited about its features."}'
+```
+
+5. Make a GET request to /search?topic=xyz:
+```bash
+curl "http://localhost:8000/search?topic=openai"
+```
